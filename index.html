@@ -98,9 +98,11 @@
         <div class="media" id="audio-video">
           <div class="media-frame">
             <div class="frame-bar"><i></i><i></i><i></i><span>audiocraft · demo</span></div>
-            <video controls playsinline preload="metadata" src="AudioCraft%20Demo.mp4">
-              你的瀏覽器無法播放影片，<a href="AudioCraft%20Demo.mp4">請下載觀看</a>。
-            </video>
+            <iframe src="https://www.youtube-nocookie.com/embed/9sk-QoNoAeU?rel=0&amp;enablejsapi=1"
+                    title="AudioCraft 展示影片"
+                    allow="encrypted-media; picture-in-picture; fullscreen"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
           </div>
           <p class="fineprint">70 秒介面導覽：首頁推薦 → 設定排程 → 對話挑文章生成單集 → 我的播客。</p>
         </div>
@@ -209,7 +211,7 @@
       </div>
 
       <div class="flow" aria-label="資料處理流程">
-        <div class="flow-line" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="flow-line" aria-hidden="true"></div>
         <div class="flow-step"><span class="flow-ico">⌁</span><b>Ingest</b><small>多來源 RSS 抓取</small></div>
         <div class="flow-step"><span class="flow-ico">⧉</span><b>Clean &amp; Dedup</b><small>轉載標記、正規化</small></div>
         <div class="flow-step"><span class="flow-ico">◇</span><b>Embed</b><small>Gemini Embedding</small></div>

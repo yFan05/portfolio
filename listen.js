@@ -11,7 +11,8 @@
   const time = root.querySelector('.player-time');
   const txStyle = root.querySelector('.tx-style');
   const scroller = root.querySelector('.tx-scroll');
-  const video = document.querySelector('#audio-video video');
+  const frame = document.querySelector('#audio-video iframe');
+  let video = null; // YouTube 播放器，API 載入完成後才有
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const keys = cards.map((c) => c.dataset.key);
 
@@ -116,7 +117,7 @@
     a.addEventListener('play', () => {
       if (key !== active) { a.pause(); return; }
       Object.values(audios).forEach((o) => { if (o !== a) o.pause(); });
-      if (video) video.pause();
+      video?.pauseVideo?.();
       setPlaying(true);
     });
     a.addEventListener('pause', () => { if (key === active) setPlaying(false); });
@@ -148,7 +149,21 @@
     }));
   });
 
-  if (video) video.addEventListener('play', () => Object.values(audios).forEach((a) => a.pause()));
+  // 影片開始播放時暫停試聽音檔
+  if (frame) {
+    window.onYouTubeIframeAPIReady = () => {
+      video = new YT.Player(frame, {
+        events: {
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) Object.values(audios).forEach((a) => a.pause());
+          },
+        },
+      });
+    };
+    const api = document.createElement('script');
+    api.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(api);
+  }
 
   root.dataset.key = active;
   Object.entries(txs).forEach(([k, t]) => { t.hidden = k !== active; });
