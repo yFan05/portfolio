@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
+  <script src="listen.js" defer></script>
 </head>
 <body>
 
@@ -40,7 +41,7 @@
         <span class="line"><span class="grad">LLM &amp; data</span></span>
         <span class="line"><span><em>applications.</em></span></span>
       </h1>
-      <p class="hero-sub reveal">楊凡萱，國立政治大學。專注在 <b>RAG、資料管線與生成式 AI 應用</b>：從抓資料、向量檢索、LLM 生成到上線部署，整條路都自己動手做過。</p>
+      <p class="hero-sub reveal">楊凡萱，國立政治大學。專注在 <b>RAG、資料管線與生成式 AI 應用</b>：從 RSS 抓取、向量檢索、清理去重到排程選文與提示工程，都動手做過，也會量測成效再回頭調整。</p>
       <div class="cta reveal">
         <a class="btn btn-primary" href="#work">看作品 <span aria-hidden="true">↓</span></a>
         <a class="btn btn-ghost" href="https://github.com/yFan05" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -84,8 +85,9 @@
           <h3 class="project-title"><b>Audio</b>Craft</h3>
           <p class="project-tagline">說出想聽的主題，AI 自動挑新聞、寫腳本、配上聲音，做成一集只屬於你的 podcast。</p>
           <ul class="chips">
-            <li>RAG</li><li>Vector DB</li><li>LLM</li><li>Data Pipeline</li><li>Cloud Deploy</li>
+            <li>RAG</li><li>Vector DB</li><li>LLM</li><li>Data Pipeline</li><li>Prompt Engineering</li>
           </ul>
+          <p class="role">我主要負責<b>RSS 抓取、向量檢索基礎、清理與去重、選文與排程、提示工程</b>。</p>
           <div class="cta">
             <a class="btn btn-primary" href="https://podcast-project-pi.vercel.app/login" target="_blank" rel="noopener">開啟線上系統 <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="#audio-video">看展示影片 <span aria-hidden="true">▶</span></a>
@@ -100,6 +102,109 @@
               你的瀏覽器無法播放影片，<a href="AudioCraft%20Demo.mp4">請下載觀看</a>。
             </video>
           </div>
+          <p class="fineprint">70 秒介面導覽：首頁推薦 → 設定排程 → 對話挑文章生成單集 → 我的播客。</p>
+        </div>
+      </div>
+
+      <!-- 試聽片段 -->
+      <div class="listen" id="listen">
+        <div class="listen-head">
+          <p class="listen-kicker">Listen</p>
+          <h4>聽一段看看</h4>
+          <p>同一個主題，三種節目風格；點卡片下緣切換。</p>
+        </div>
+        <div class="listen-side">
+          <div class="deck">
+            <button type="button" class="deck-card c-explain" data-key="explain" data-style="脈絡解讀" style="--pos:0" aria-label="切換到脈絡解讀">
+              <span class="deck-cover" aria-hidden="true">
+                <small>01</small>
+                <svg class="deck-icon" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="11" cy="18" r="2.4"/><path d="M8.4 6.8l7.2-.6M7.1 9.2l2.8 6.6M16.6 8.1l-4.3 7.9"/></svg>
+              </span>
+              <span class="deck-info">
+                <span class="deck-badge">脈絡解讀 · Charon</span>
+                <span class="deck-topic">AI 為什麼會一本正經地說錯？</span>
+              </span>
+              <span class="deck-peek" aria-hidden="true"><i>01</i>脈絡解讀<span class="peek-voice">Charon</span><svg class="peek-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
+            </button>
+            <audio data-key="explain" preload="metadata" src="assets/audio/explain.mp3"></audio>
+            <button type="button" class="deck-card c-story" data-key="story" data-style="說書人" style="--pos:1" aria-label="切換到說書人">
+              <span class="deck-cover" aria-hidden="true">
+                <small>02</small>
+                <svg class="deck-icon" viewBox="0 0 24 24"><path d="M12 6.6C9.6 5 6.2 4.7 3 5.6v12.6c3.2-.9 6.6-.6 9 1 2.4-1.6 5.8-1.9 9-1V5.6c-3.2-.9-6.6-.6-9 1z"/><path d="M12 6.6v12.6"/></svg>
+              </span>
+              <span class="deck-info">
+                <span class="deck-badge">說書人 · Despina</span>
+                <span class="deck-topic">AI 為什麼會一本正經地說錯？</span>
+              </span>
+              <span class="deck-peek" aria-hidden="true"><i>02</i>說書人<span class="peek-voice">Despina</span><svg class="peek-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
+            </button>
+            <audio data-key="story" preload="metadata" src="assets/audio/story.mp3"></audio>
+            <button type="button" class="deck-card c-opinion" data-key="opinion" data-style="觀點評論" style="--pos:2" aria-label="切換到觀點評論">
+              <span class="deck-cover" aria-hidden="true">
+                <small>03</small>
+                <svg class="deck-icon" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5h-8.5L7 20v-4H4z"/><path d="M9.2 9v2.4M12 9v2.4M14.8 9v2.4" stroke-width="2"/></svg>
+              </span>
+              <span class="deck-info">
+                <span class="deck-badge">觀點評論 · Kore</span>
+                <span class="deck-topic">AI 為什麼會一本正經地說錯？</span>
+              </span>
+              <span class="deck-peek" aria-hidden="true"><i>03</i>觀點評論<span class="peek-voice">Kore</span><svg class="peek-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
+            </button>
+            <audio data-key="opinion" preload="metadata" src="assets/audio/opinion.mp3"></audio>
+          </div>
+          <div class="player">
+            <button type="button" class="player-btn" aria-label="播放">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+            </button>
+            <div class="player-bar">
+              <span class="player-fill"></span>
+              <input type="range" class="player-seek" min="0" max="1000" value="0" aria-label="播放進度">
+            </div>
+            <span class="player-time">0:00</span>
+          </div>
+        </div>
+
+        <div class="listen-tx">
+          <div class="tx-head">
+            <span>逐字稿</span>
+            <span class="tx-style">脈絡解讀</span>
+          </div>
+          <div class="tx-scroll">
+          <ol class="tx" data-key="explain" aria-label="脈絡解讀逐字稿">
+              <li data-t="0">你有沒有遇過，AI 回答得頭頭是道，查了才發現是錯的？</li>
+              <li data-t="5.25">原因要從它怎麼寫字說起。</li>
+              <li data-t="7.85">語言模型是根據學過的文字，預測接下來最可能出現什麼。</li>
+              <li data-t="12.85">通順，不等於正確。</li>
+              <li data-t="15.6">所以遇到它沒學過、或記不清的事，它還是可能寫出一段很像樣的答案。</li>
+              <li data-t="21.35">RAG 的做法，是回答前先去資料庫找相關內容，</li>
+              <li data-t="25.35">再要求模型根據這些內容來寫。</li>
+              <li data-t="28.05">錯誤可以減少，但前提是，一開始找對資料。</li>
+          </ol>
+          <ol class="tx" data-key="story" aria-label="說書人逐字稿">
+              <li data-t="0">有一種考生，遇到不會的題目，也絕不交白卷。</li>
+              <li data-t="5.25">他字跡工整、語氣肯定，寫得滿滿一整頁。</li>
+              <li data-t="10.25">語言模型有時候就像他。</li>
+              <li data-t="12.1">它擅長的，是接出一段讀起來很順的話，</li>
+              <li data-t="16.7">可是順，不代表對。</li>
+              <li data-t="19.5">那該怎麼辦呢？</li>
+              <li data-t="21.25">有人想到一個辦法：讓考試變成開書考。</li>
+              <li data-t="25.4">先翻資料，找到相關的那幾頁，再動筆作答。</li>
+              <li data-t="30.05">這個方法叫做 RAG。</li>
+              <li data-t="32.55">只是別忘了，書要是翻錯頁，答案一樣會寫歪。</li>
+          </ol>
+          <ol class="tx" data-key="opinion" aria-label="觀點評論逐字稿">
+              <li data-t="0">說到 AI 胡說八道，我覺得最該注意的，是它錯的時候聽起來一樣有自信。</li>
+              <li data-t="7.8">語言模型擅長把話說順，但說得順，本身不是查證。</li>
+              <li data-t="13.45">很多人把 RAG 當解方，我同意它有用：</li>
+              <li data-t="16.8">先找資料、再回答，答案就有地方可以核對。</li>
+              <li data-t="20.8">不過我不會把它當保證。</li>
+              <li data-t="23.2">找回來的資料如果不相關，模型照樣能寫得很流暢。</li>
+              <li data-t="27.95">所以我看一個 AI 產品，會先問兩件事：</li>
+              <li data-t="31.25">它引用了什麼？找不到的時候，肯不肯說不知道？</li>
+          </ol>
+          </div>
+          <p class="tx-note">✦ 腳本與語音皆由 AI 生成，為 AudioCraft 的模擬節目片段，非正式節目。點任一句可從該處播放。</p>
         </div>
       </div>
 
@@ -116,28 +221,28 @@
       <div class="bento">
         <div class="tile spot t-wide">
           <p class="tile-label">Retrieval</p>
-          <h4>多面向 RAG 檢索</h4>
-          <p>LLM 在對話中把使用者的興趣拆成多個面向，每個面向用向量＋關鍵字混合檢索（RRF），再以 MMR 拉開多樣性，並用 cosine 相似度下限擋掉離題文章。</p>
+          <h4>讓排程選文不離題、不重複</h4>
+          <p>我建立向量檢索基礎，並為排程選文用實際庫存校準出相關度下限 0.65（有文章的主題落在 0.65–0.75，沒有的最高 0.64），再加上 MMR、跨集事件去重與 LLM 離題判斷。</p>
         </div>
         <div class="tile spot">
           <p class="tile-label">Dedup</p>
           <p class="stat"><span class="count" data-to="16">16</span>%<span class="arrow">→</span><span class="count" data-to="1">1</span>%</p>
-          <p>同一集裡重複報導同一事件的比例。轉載標記、MMR、全文比對三層去重。</p>
+          <p>單集同事件重複率（20 個主題 × 每集 5 篇實測）。以轉載標記、MMR 多樣性重排與硬跳過三層機制抑制重複選文。</p>
         </div>
         <div class="tile spot">
-          <p class="tile-label">Evaluation</p>
-          <p class="stat"><span class="count" data-to="25">25</span><small> queries</small></p>
-          <p>建立固定的檢索評估集，用 LLM-as-judge 量前 5 篇切題率，依數據決定門檻。</p>
+          <p class="tile-label">Prompt</p>
+          <h4>重寫腳本生成規則</h4>
+          <p>我改寫共用規則、篇幅檔位與各風格模板，比較模型的品質與成本後，改用 gemini-4-argon。</p>
         </div>
         <div class="tile spot">
-          <p class="tile-label">Pipeline</p>
-          <h4>自動化資料管線</h4>
-          <p>抓取、向量化、分群各自獨立，依資料庫狀態驅動，排程每天自動產出節目。</p>
+          <p class="tile-label">Scheduling</p>
+          <h4>每天自動出一集</h4>
+          <p>我實作排程的增刪改查與自動選文，並讓錯過觸發時間的排程自動補跑。</p>
         </div>
         <div class="tile spot">
-          <p class="tile-label">Generative AI</p>
-          <h4>可信的生成內容</h4>
-          <p>用第二個模型逐篇查核腳本的事實與引述，找出最容易出錯的風格再調整 prompt。</p>
+          <p class="tile-label">Fact Check</p>
+          <p class="stat stat-sm">0.26<span class="arrow">→</span>0.011</p>
+          <p>每千字引述歸屬錯誤。我用 LLM 查核＋人工抽查找出問題，再回頭改 prompt 與前處理。</p>
         </div>
       </div>
 
@@ -156,7 +261,7 @@
           <ul class="chips">
             <li>SQL</li><li>Transaction</li><li>Concurrency</li><li>REST API</li><li>Cloud DB</li>
           </ul>
-          <p class="role">我負責<b>預約交易流程與並行控制</b>，以及前端與資料庫 API 的整合。</p>
+          <p class="role">我負責<b>預約交易流程與並行控制、Aiven 雲端資料庫建置</b>，以及前端與資料庫 API 的整合。</p>
           <div class="cta">
             <a class="btn btn-primary" href="https://github.com/wyz279/DBMS-114-Group16" target="_blank" rel="noopener">GitHub 原始碼 <span aria-hidden="true">↗</span></a>
           </div>
@@ -211,7 +316,7 @@
         <div class="tile spot">
           <p class="tile-label">Cloud</p>
           <h4>雲端 MySQL</h4>
-          <p>資料庫架在 Aiven，後端以 Node.js／Express 提供 REST API，JWT 驗證身分。</p>
+          <p>我在 Aiven 建置雲端資料庫；後端以 Node.js／Express 提供 REST API，JWT 驗證身分。</p>
         </div>
       </div>
 
@@ -231,32 +336,32 @@
     <div class="skills">
       <div class="skill spot reveal">
         <span class="skill-no">01</span>
-        <h3>RAG &amp; Vector Search</h3>
-        <p>Embedding、pgvector、dense＋sparse 混合檢索、MMR 多樣性，並用評估集決定相關度門檻。</p>
+        <h3>RAG &amp; Retrieval</h3>
+        <p>建立向量檢索基礎，再設計選文策略：校準相關度下限、MMR 多樣性、跨集事件去重、離題判斷。</p>
         <p class="where">AudioCraft</p>
       </div>
       <div class="skill spot reveal">
         <span class="skill-no">02</span>
         <h3>LLM / GenAI Apps</h3>
-        <p>對話式選題、腳本生成、語音合成；用 LLM-as-judge 評估輸出品質，而不只是「看起來可以」。</p>
+        <p>提示工程與風格模板、模型品質與成本比較，用 LLM 查核＋人工抽查把關生成內容。</p>
         <p class="where">AudioCraft</p>
       </div>
       <div class="skill spot reveal">
         <span class="skill-no">03</span>
         <h3>Data Pipeline / ETL</h3>
-        <p>多來源抓取 → 清洗 → 去重 → 向量化 → 分群，排程自動執行，失敗可恢復。</p>
+        <p>多來源 RSS 抓取 → 清理 → 去重：轉載標記、雜訊與圖說前處理，改完用腳本量測成效。</p>
         <p class="where">AudioCraft</p>
       </div>
       <div class="skill spot reveal">
         <span class="skill-no">04</span>
         <h3>SQL</h3>
-        <p>PostgreSQL（向量查詢、schema migration）與 MySQL（交易、列鎖、正規化設計）。</p>
+        <p>PostgreSQL（schema migration、中介資料表）與 MySQL（交易、列鎖、並行控制）。</p>
         <p class="where">AudioCraft · CampuShare</p>
       </div>
       <div class="skill spot reveal">
         <span class="skill-no">05</span>
-        <h3>Cloud &amp; Shipping</h3>
-        <p>Render、Vercel、Supabase、Aiven 部署上線；GitHub Actions 自動檢查與團隊協作。</p>
+        <h3>Cloud &amp; Teamwork</h3>
+        <p>在 Aiven 建置雲端 MySQL；Git 分支協作、pytest 回歸測試，用開發日誌記錄決策與量測。</p>
         <p class="where">AudioCraft · CampuShare</p>
       </div>
     </div>
@@ -267,9 +372,8 @@
     <p class="kicker">Contact</p>
     <h2 class="contact-title">Let’s build<br><em>something useful.</em></h2>
     <div class="cta center">
-      <!-- 想公開 Email 的話，把下一行的註解拿掉並填入信箱 -->
-      <!-- <a class="btn btn-primary" href="mailto:you@example.com">Email me</a> -->
-      <a class="btn btn-primary" href="https://github.com/yFan05" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-primary" href="mailto:fanhsuan51@gmail.com">fanhsuan51@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/yFan05" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
