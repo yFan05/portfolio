@@ -41,7 +41,8 @@
         <span class="line"><span class="grad">LLM &amp; data</span></span>
         <span class="line"><span><em>applications.</em></span></span>
       </h1>
-      <p class="hero-sub reveal">楊凡萱，國立政治大學。專注在 <b>RAG、資料管線與生成式 AI 應用</b>：從 RSS 抓取、向量檢索、清理去重到排程選文與提示工程，都動手做過，也會量測成效再回頭調整。</p>
+      <p class="hero-sub reveal"><b>楊凡萱 Iris Yang</b><br>
+        國立政治大學 | 資訊管理學系四年級</p>
       <div class="cta reveal">
         <a class="btn btn-primary" href="#work">看作品 <span aria-hidden="true">↓</span></a>
         <a class="btn btn-ghost" href="https://github.com/yFan05" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -56,9 +57,9 @@
       <div class="eq">
         <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i>
       </div>
-      <span class="float-chip c1">Embedding</span>
-      <span class="float-chip c2">pgvector</span>
-      <span class="float-chip c3">Gemini</span>
+      <span class="float-chip c1">RAG</span>
+      <span class="float-chip c2">Data Pipeline</span>
+      <span class="float-chip c3">Prompt Engineering</span>
     </div>
   </section>
 
@@ -83,16 +84,16 @@
         <div class="project-info">
           <p class="project-num">01 — 畢業專題 · 團隊</p>
           <h3 class="project-title"><b>Audio</b>Craft</h3>
-          <p class="project-tagline">說出想聽的主題，AI 自動挑新聞、寫腳本、配上聲音，做成一集只屬於你的 podcast。</p>
+          <p class="project-tagline">AI 個人化新聞 Podcast 系統 —— 依想聽的主題，<br>以 RAG 選新聞、LLM 撰稿、TTS 配音，補足現成 Podcast 的空缺。</p>
           <ul class="chips">
             <li>RAG</li><li>Vector DB</li><li>LLM</li><li>Data Pipeline</li><li>Prompt Engineering</li>
           </ul>
-          <p class="role">我主要負責<b>RSS 抓取、向量檢索基礎、清理與去重、選文與排程、提示工程</b>。</p>
+          <p class="role">我主要負責<br><b>RSS 抓取、向量檢索基礎、清理與去重、選文與排程、提示工程</b>。</p>
           <div class="cta">
             <a class="btn btn-primary" href="https://podcast-project-pi.vercel.app/login" target="_blank" rel="noopener">開啟線上系統 <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="#audio-video">看展示影片 <span aria-hidden="true">▶</span></a>
           </div>
-          <p class="fineprint">＊畢業專題的程式碼目前依規定無法公開，改以線上系統與展示影片呈現。</p>
+          <p class="fineprint">＊畢業專題的程式碼暫時不公開，此處提供線上系統與展示影片呈現。</p>
         </div>
 
         <div class="media" id="audio-video">
@@ -104,7 +105,7 @@
                     referrerpolicy="strict-origin-when-cross-origin"
                     allowfullscreen></iframe>
           </div>
-          <p class="fineprint">70 秒介面導覽：首頁推薦 → 設定排程 → 對話挑文章生成單集 → 我的播客。</p>
+          <p class="fineprint">70 秒快速系統介紹：首頁推薦 → 設定排程 → 對話挑文章生成單集 → 我的播客。</p>
         </div>
       </div>
 
@@ -112,7 +113,7 @@
       <div class="listen" id="listen">
         <div class="listen-head">
           <p class="listen-kicker">Listen</p>
-          <h4>聽一段看看</h4>
+          <h4>試聽節目範例</h4>
           <p>同一個主題，三種節目風格；點卡片下緣切換。</p>
         </div>
         <div class="listen-side">
@@ -206,8 +207,15 @@
               <li data-t="31.25">它引用了什麼？找不到的時候，肯不肯說不知道？</li>
           </ol>
           </div>
-          <p class="tx-note">✦ 腳本與語音皆由 AI 生成，為 AudioCraft 的模擬節目片段，非正式節目。點任一句可從該處播放。</p>
+          <p class="tx-note">✦ 以上腳本與語音皆由 AI 生成，為 AudioCraft 的節目示範片段。</p>
         </div>
+      </div>
+
+      <!-- 流程與重點格子共用標題 -->
+      <div class="sub-head">
+        <p class="sub-kicker">How it works</p>
+        <h4>從新聞到一集節目</h4>
+        <p>從抓取到語音的資料管線，以及我負責的部分與成效。</p>
       </div>
 
       <div class="flow" aria-label="資料處理流程">
@@ -215,7 +223,7 @@
         <div class="flow-step"><span class="flow-ico">⌁</span><b>Ingest</b><small>多來源 RSS 抓取</small></div>
         <div class="flow-step"><span class="flow-ico">⧉</span><b>Clean &amp; Dedup</b><small>轉載標記、正規化</small></div>
         <div class="flow-step"><span class="flow-ico">◇</span><b>Embed</b><small>Gemini Embedding</small></div>
-        <div class="flow-step"><span class="flow-ico">⌕</span><b>Retrieve</b><small>pgvector 混合檢索</small></div>
+        <div class="flow-step"><span class="flow-ico">⌕</span><b>Retrieve</b><small>pgvector + 關鍵字 RRF</small></div>
         <div class="flow-step"><span class="flow-ico">✎</span><b>Generate</b><small>LLM 撰寫腳本</small></div>
         <div class="flow-step"><span class="flow-ico">♪</span><b>Speak</b><small>TTS 合成語音</small></div>
       </div>
@@ -224,27 +232,40 @@
         <div class="tile spot t-wide">
           <p class="tile-label">Retrieval</p>
           <h4>讓排程選文不離題、不重複</h4>
-          <p>我建立向量檢索基礎，並為排程選文用實際庫存校準出相關度下限 0.65（有文章的主題落在 0.65–0.75，沒有的最高 0.64），再加上 MMR、跨集事件去重與 LLM 離題判斷。</p>
+          <p>LLM 將主題拆成多個檢索面向，以向量與關鍵字取得候選。檢索只找最接近的文章、不判斷是否相關，因此再經四層篩選：</p>
+          <ol class="tile-steps" aria-label="四層篩選">
+            <li><b><i>01</i>相關度下限</b><span>與主題的 cosine 相似度不足就剔除</span></li>
+            <li><b><i>02</i>排除前幾集事件</b><span>和前幾集用過的文章太像就不選</span></li>
+            <li><b><i>03</i>MMR 多樣性</b><span>兼顧相關與差異，避免同一事件擠滿</span></li>
+            <li><b><i>04</i>LLM 離題判斷</b><span>只看標題判斷，成本低</span></li>
+          </ol>
+          <p class="tile-foot">相關度下限經 29 個主題、4,245 組候選的檢索評估驗證。</p>
         </div>
         <div class="tile spot">
           <p class="tile-label">Dedup</p>
           <p class="stat"><span class="count" data-to="16">16</span>%<span class="arrow">→</span><span class="count" data-to="1">1</span>%</p>
-          <p>單集同事件重複率（20 個主題 × 每集 5 篇實測）。以轉載標記、MMR 多樣性重排與硬跳過三層機制抑制重複選文。</p>
+          <p>為降低單一節目中同一事件重複出現的次數，建立三層去重：</p>
+          <ul class="tile-list">
+            <li><i>01</i><b>入庫</b>以向量比對標記轉載</li>
+            <li><i>02</i><b>選文</b>以 MMR 多樣性排序</li>
+            <li><i>03</i><b>生成前</b>全文比對剔除同稿</li>
+          </ul>
+          <p class="tile-foot">測試方式：20 個主題各自選文 5 篇，比較不去重與開啟前兩層去重的結果。</p>
         </div>
         <div class="tile spot">
-          <p class="tile-label">Prompt</p>
-          <h4>重寫腳本生成規則</h4>
-          <p>我改寫共用規則、篇幅檔位與各風格模板，比較模型的品質與成本後，改用 gemini-4-argon。</p>
+          <p class="tile-label">LLM &amp; Prompt</p>
+          <h4>模型評測與提示工程</h4>
+          <p>以五項人工指標對 27 個 LLM 模型進行評分。同時反覆修改迭代提示詞，優化腳本品質並降低錯誤率。</p>
         </div>
         <div class="tile spot">
           <p class="tile-label">Scheduling</p>
-          <h4>每天自動出一集</h4>
-          <p>我實作排程的增刪改查與自動選文，並讓錯過觸發時間的排程自動補跑。</p>
+          <h4>定時自動產出節目</h4>
+          <p>實作排程模式，依使用者設定的時間自動選文、生成並準時上架。錯過的排程會自動補跑，仍失敗時通知使用者並可一鍵補生成。</p>
         </div>
         <div class="tile spot">
-          <p class="tile-label">Fact Check</p>
+          <p class="tile-label">Quality Check</p>
           <p class="stat stat-sm">0.26<span class="arrow">→</span>0.011</p>
-          <p>每千字引述歸屬錯誤。我用 LLM 查核＋人工抽查找出問題，再回頭改 prompt 與前處理。</p>
+          <p>每千字引述歸屬錯誤。<br>以 LLM 查核 + 人工抽查找出問題，再進一步調整提示詞與前處理。</p>
         </div>
       </div>
 
@@ -284,32 +305,19 @@
         </div>
       </div>
 
-      <div class="code-row">
-          <div class="code-window">
-            <div class="frame-bar"><i></i><i></i><i></i><span>chatroomController.js</span></div>
-<pre><code><span class="k">await</span> conn.<span class="f">beginTransaction</span>();
+      <!-- 重點格子的標題，格式同 AudioCraft -->
+      <div class="sub-head">
+        <p class="sub-kicker">How it works</p>
+        <h4>從預約到成交</h4>
+        <p>交易流程背後的並行控制、資料表設計與雲端資料庫。</p>
+      </div>
 
-<span class="c">// 鎖住這件商品：同時送出的預約在這裡排隊</span>
-<span class="k">const</span> [rows] = <span class="k">await</span> conn.<span class="f">query</span>(
-  <span class="s">`SELECT status FROM sale_item
-    WHERE item_id = ? <mark>FOR UPDATE</mark>`</span>, [itemId]);
-
-<span class="k">if</span> (rows[<span class="n">0</span>].status !== <span class="s">'Open'</span>) {
-  <span class="k">await</span> conn.<span class="f">rollback</span>();   <span class="c">// 已被搶先 → 409</span>
-  <span class="k">return</span> res.<span class="f">status</span>(<span class="n">409</span>).<span class="f">json</span>(…);
-}
-
-<span class="c">// 建立交易紀錄、送出預約訊息…</span>
-<span class="k">await</span> conn.<span class="f">commit</span>();</code></pre>
-          </div>
+      <div class="bento bento-3">
         <div class="tile spot">
           <p class="tile-label">Concurrency</p>
           <h4>兩人同時搶，只有一人成功</h4>
           <p>以交易＋列鎖（SELECT … FOR UPDATE）處理同時預約；任何一步失敗就整筆 rollback，不留下半套資料。</p>
         </div>
-      </div>
-
-      <div class="bento bento-2">
         <div class="tile spot">
           <p class="tile-label">Schema</p>
           <p class="stat"><span class="count" data-to="14">14</span><small> tables</small></p>
